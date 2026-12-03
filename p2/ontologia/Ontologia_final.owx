@@ -1,0 +1,449 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/natla/ontologies/2025/5/untitled-ontology-14"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/natla/ontologies/2025/5/untitled-ontology-14">
+    <Prefix name="" IRI="http://www.semanticweb.org/natla/ontologies/2025/5/untitled-ontology-14/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#Alergeno"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Ingrediente"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Receta"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RecetaBajaCalorias"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RecetaCeliacos"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TipoDieta"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Usuario"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#UsuarioCeliaco"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#esAlergeno"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#esTipoDieta"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#sigueTipoDieta"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#tieneAlergia"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#calorias"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#esSinGluten"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nombreAlergeno"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nombreDieta"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nombreIngrediente"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nombreReceta"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nombreUsuario"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#DietaSinGluten"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#DietaVegetariana"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Gluten"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Harina"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Lactosa"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Lechuga"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Pan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Pollo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UsuarioJose"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#UsuarioMarta"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#RecetaBajaCalorias"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Receta"/>
+            <DataSomeValuesFrom>
+                <DataProperty IRI="#calorias"/>
+                <DatatypeRestriction>
+                    <Datatype abbreviatedIRI="xsd:integer"/>
+                    <FacetRestriction facet="http://www.w3.org/2001/XMLSchema#maxExclusive">
+                        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">400</Literal>
+                    </FacetRestriction>
+                </DatatypeRestriction>
+            </DataSomeValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#RecetaCeliacos"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Receta"/>
+            <DataHasValue>
+                <DataProperty IRI="#esSinGluten"/>
+                <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="#UsuarioCeliaco"/>
+        <ObjectIntersectionOf>
+            <Class IRI="#Usuario"/>
+            <ObjectHasValue>
+                <ObjectProperty IRI="#tieneAlergia"/>
+                <NamedIndividual IRI="#Gluten"/>
+            </ObjectHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <SubClassOf>
+        <Class IRI="#Alergeno"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Ingrediente"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Receta"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RecetaBajaCalorias"/>
+        <Class IRI="#Receta"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#RecetaCeliacos"/>
+        <Class IRI="#Receta"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#TipoDieta"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Usuario"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#UsuarioCeliaco"/>
+        <Class IRI="#Usuario"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#Alergeno"/>
+        <Class IRI="#Ingrediente"/>
+        <Class IRI="#Receta"/>
+        <Class IRI="#TipoDieta"/>
+        <Class IRI="#Usuario"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class IRI="#TipoDieta"/>
+        <NamedIndividual IRI="#DietaSinGluten"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#TipoDieta"/>
+        <NamedIndividual IRI="#DietaVegetariana"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Receta"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Alergeno"/>
+        <NamedIndividual IRI="#Gluten"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Harina"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Alergeno"/>
+        <NamedIndividual IRI="#Lactosa"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Lechuga"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Pan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ingrediente"/>
+        <NamedIndividual IRI="#Pollo"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Receta"/>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Usuario"/>
+        <NamedIndividual IRI="#UsuarioJose"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Usuario"/>
+        <NamedIndividual IRI="#UsuarioMarta"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+        <NamedIndividual IRI="#Lechuga"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+        <NamedIndividual IRI="#Pollo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#esTipoDieta"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+        <NamedIndividual IRI="#DietaSinGluten"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#esAlergeno"/>
+        <NamedIndividual IRI="#Pan"/>
+        <NamedIndividual IRI="#Gluten"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+        <NamedIndividual IRI="#Pan"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+        <NamedIndividual IRI="#Pollo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tieneAlergia"/>
+        <NamedIndividual IRI="#UsuarioJose"/>
+        <NamedIndividual IRI="#Gluten"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#sigueTipoDieta"/>
+        <NamedIndividual IRI="#UsuarioMarta"/>
+        <NamedIndividual IRI="#DietaVegetariana"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreDieta"/>
+        <NamedIndividual IRI="#DietaSinGluten"/>
+        <Literal>&quot;Dieta sin Gluten&quot;</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreDieta"/>
+        <NamedIndividual IRI="#DietaVegetariana"/>
+        <Literal>Dieta Vegetariana</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#calorias"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">300</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#esSinGluten"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreReceta"/>
+        <NamedIndividual IRI="#EnsaladaCesar"/>
+        <Literal>Ensalada Cesar</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreAlergeno"/>
+        <NamedIndividual IRI="#Gluten"/>
+        <Literal>Gluten</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreAlergeno"/>
+        <NamedIndividual IRI="#Lactosa"/>
+        <Literal>Lactosa</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreIngrediente"/>
+        <NamedIndividual IRI="#Lechuga"/>
+        <Literal>Lechuga</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreIngrediente"/>
+        <NamedIndividual IRI="#Pan"/>
+        <Literal>Pan</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreIngrediente"/>
+        <NamedIndividual IRI="#Pollo"/>
+        <Literal>Pollo</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#calorias"/>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">450</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#esSinGluten"/>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreReceta"/>
+        <NamedIndividual IRI="#SandwichDePollo"/>
+        <Literal>Sandwich de Pollo</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreUsuario"/>
+        <NamedIndividual IRI="#UsuarioJose"/>
+        <Literal>Jose</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nombreUsuario"/>
+        <NamedIndividual IRI="#UsuarioMarta"/>
+        <Literal>Marta</Literal>
+    </DataPropertyAssertion>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+        <Class IRI="#Receta"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#esAlergeno"/>
+        <Class IRI="#Ingrediente"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#esTipoDieta"/>
+        <Class IRI="#Receta"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#sigueTipoDieta"/>
+        <Class IRI="#Usuario"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#tieneAlergia"/>
+        <Class IRI="#Usuario"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#contieneIngrediente"/>
+        <Class IRI="#Ingrediente"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#esAlergeno"/>
+        <Class IRI="#Alergeno"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#esTipoDieta"/>
+        <Class IRI="#TipoDieta"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#sigueTipoDieta"/>
+        <Class IRI="#TipoDieta"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#tieneAlergia"/>
+        <Class IRI="#Alergeno"/>
+    </ObjectPropertyRange>
+    <DataPropertyDomain>
+        <DataProperty IRI="#calorias"/>
+        <Class IRI="#Receta"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#esSinGluten"/>
+        <Class IRI="#Receta"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nombreAlergeno"/>
+        <Class IRI="#Alergeno"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nombreDieta"/>
+        <Class IRI="#TipoDieta"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nombreIngrediente"/>
+        <Class IRI="#Ingrediente"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nombreReceta"/>
+        <Class IRI="#Receta"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nombreUsuario"/>
+        <Class IRI="#Usuario"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#calorias"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#esSinGluten"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nombreAlergeno"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nombreDieta"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nombreIngrediente"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nombreReceta"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nombreUsuario"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

@@ -1,0 +1,14 @@
+# CLIPS
+*.bin
+*.fas
+*.lib
+*.ocl
+
+# Protégé
+*.owl.bak
+*.pprj
+
+# Sistema
+.DS_Store
+*Zone.Identifier
+__pycache__/
